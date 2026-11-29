@@ -1,8 +1,6 @@
-1.10.1 keeps a workout on screen when the layout changes under it, and is built for iPhone Duo. What to try:
+1.11.0 makes diagnostics anonymous and makes colours easier to read in light mode. What to try:
 
-- On iPad: start a workout, then make the window narrow in Split View or Stage Manager, and wide again. The workout should stay on screen with its rest timer running, and the watch should keep following it.
-- On iPhone Duo: unfolded, the app fills the inner display with the sidebar and the two-column workout. Fold and unfold during a workout; it should carry on the same way.
-- Settings, Send Feedback: an email to support in your mail app, with the app and iOS version filled in. Nothing is sent until you send it yourself.
-- In a workout, tap Plates on a set with a weight. The calculator should open on that weight the first time, too.
-
-The App Store review request never appears in TestFlight builds, so there is nothing to test there.
+- Settings, under Privacy: the switch is now called Send Anonymous Diagnostics. Turning it off stops crash reports and the counts straight away.
+- In light mode on a fresh install, onboarding's Next and Continue buttons and its back arrow should be the same deeper purple as the rest of the app, with white text that is easy to read. The file picker behind Import from Strong or Hevy uses that purple too.
+- In light mode, warm-up sets, supersets, exercise notes, plate warnings, records, checkmarks, the End button and the rest timer's bar should use a darker orange, green or red that is easy to read on white.
+- Everything else should work as in 1.10.1: run a workout on the phone and the watch, finish it, and import from Strong or Hevy.
