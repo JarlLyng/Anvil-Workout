@@ -122,7 +122,7 @@ The repo is public, so anything written here is written for that audience.
 **Other surfaces**
 - Native iPad layout with multi-pane navigation and a two-column active workout screen. The same layout fills iPhone Duo's inner display when it is unfolded; folded, it is the iPhone layout. A workout stays on screen when the layout swaps under it (1.10.1)
 - Apple Watch companion for logging sets, skipping sets and rest haptics; the workout screen fits on one screen and shows weight in the user's unit (1.9.1)
-- Settings switch that turns off everything sent to Sentry: crash reports (1.9.0) and, on `main` for the next release, the sessions and feature counts too. Its label is Send Anonymous Diagnostics (#130)
+- Settings switch that turns off everything sent to Sentry: crash reports (1.9.0) and, from 1.11.0, the sessions and feature counts too. Its label is Send Anonymous Diagnostics (#130)
 - Send Feedback in Settings: an email to support@iamjarl.com in the user's mail app, with the app and system version filled in, which they read before sending. Nothing is sent from the app itself (1.10.1)
 
 ### Features that do NOT exist (common hallucination targets)
@@ -138,8 +138,8 @@ The repo is public, so anything written here is written for that audience.
 - **No timed or distance sets.** Planks, carries and cardio cannot be represented; `PerformedSet` stores reps and weight. The importer reports these as skipped rather than inventing values.
 - **No ads, no tracking, no analytics SDK or ID.** The only outbound traffic is Sentry, all of it defined in `DiagnosticsService`.
   - **Up to 1.10.1:** crash, hang and error reports only, with no workout names or numbers in breadcrumbs. These reports carry a per-installation identifier, so never call 1.10.1 or earlier "anonymous". 1.8.0 and earlier also sent a session record on every launch, and workout breadcrumbs carrying program and exercise names.
-  - **On `main` for the next release (#129, #130):** anonymous by recipe. One shared user, `anonymous`, no installation ID, device ID or vendor-ID hash, and the SDK's `INSTALLATION` file pinned to the shared user. It adds crash-free sessions, MetricKit diagnostics and exactly three counts: `workout.finished`, `set.completed` (`source` phone or watch) and `import.finished` (`source` strong or hevy).
-  - **Never sent:** nothing from the user's data, so no names, weights, reps, notes or record IDs. No performance tracing, screenshots or view hierarchy in release builds. Only call it anonymous for the release that ships this.
+  - **From 1.11.0 (#129, #130):** anonymous by recipe. One shared user, `anonymous`, no installation ID, device ID or vendor-ID hash, and the SDK's `INSTALLATION` file pinned to the shared user. It adds crash-free sessions, MetricKit diagnostics and exactly three counts: `workout.finished`, `set.completed` (`source` phone or watch) and `import.finished` (`source` strong or hevy).
+  - **Never sent:** nothing from the user's data, so no names, weights, reps, notes or record IDs. No performance tracing, screenshots or view hierarchy in release builds. Only call 1.11.0 and later anonymous.
 - **Diagnostics are opt-out, not opt-in.** On by default; from 1.9.0 the switch in Settings turns them off, and it covers the sessions and counts too. Say it "can be turned off", never that it is "optional".
 - **No subscription and no in-app purchases.** Never describe the app as "free".
 
