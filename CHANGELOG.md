@@ -3,7 +3,7 @@
 What changed in each version of Anvil Workout, newest first. Dates are when a version was tagged
 for release; it reaches the App Store after review.
 
-## 1.11.0 (unreleased)
+## 1.11.0 (2026-11-29)
 
 - Diagnostics are anonymous. Every install reports as the same user, and reports no longer carry
   an installation ID, a device ID or a hash of the vendor ID. File paths, and the names and IDs of
