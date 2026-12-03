@@ -21,9 +21,12 @@ first on the version page), three iPad 13" posters and two Apple Watch screens (
 smaller slots, and wants the same watch size in every locale. Superseded sets are deleted; git
 history keeps them.
 
-**`1.12.0/`** holds the iPhone Duo set for the version built with the iOS 27.1 SDK (#104): the
-five iPhone posters on the outer screen (`duo-outer-*`, 1398 × 2034) and the three iPad posters
-on the inner screen, unfolded in landscape (`duo-inner-*`, 2853 × 2007), with the same captions.
+**`1.12.0/`** holds the iPhone Duo set for the version built with the iOS 27.1 SDK (#104), five
+posters per locale. App Store Connect puts all four Duo sizes in one group, so outer and inner
+screens share one set and show in the order uploaded: `duo-1` to `duo-5`. They follow the iPhone
+set's order and captions, each caption once, and two of them show the inner screen unfolded in
+landscape (2853 × 2007): the two-column workout (`duo-1`) and Stats with the sidebar (`duo-4`).
+The other three are the outer screen (1398 × 2034).
 
 ## Order
 

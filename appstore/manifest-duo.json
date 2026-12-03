@@ -5,10 +5,10 @@
   "out_dir": "1.12.0",
   "shots": [
     {
-      "raw": "raw/en/duo-outer-workout.png",
-      "slot": "iphone-duo-outer",
+      "raw": "raw/en/duo-inner-workout.png",
+      "slot": "iphone-duo-inner-landscape",
       "caption": "Log every set\n*in one tap*",
-      "out": "en/duo-outer-1.png",
+      "out": "en/duo-1.png",
       "caption_pos": "top",
       "bleed": true
     },
@@ -16,7 +16,7 @@
       "raw": "raw/en/duo-outer-home.png",
       "slot": "iphone-duo-outer",
       "caption": "[Pay once.]\nNo subscription, no account",
-      "out": "en/duo-outer-2.png",
+      "out": "en/duo-2.png",
       "caption_pos": "bottom",
       "bleed": false
     },
@@ -24,15 +24,15 @@
       "raw": "raw/en/duo-outer-completion.png",
       "slot": "iphone-duo-outer",
       "caption": "Know if you beat\n*last time*",
-      "out": "en/duo-outer-3.png",
+      "out": "en/duo-3.png",
       "caption_pos": "top",
       "bleed": true
     },
     {
-      "raw": "raw/en/duo-outer-stats.png",
-      "slot": "iphone-duo-outer",
+      "raw": "raw/en/duo-inner-stats.png",
+      "slot": "iphone-duo-inner-landscape",
       "caption": "See your lifts\n*week by week*",
-      "out": "en/duo-outer-4.png",
+      "out": "en/duo-4.png",
       "caption_pos": "bottom",
       "bleed": false
     },
@@ -40,71 +40,7 @@
       "raw": "raw/en/duo-outer-history.png",
       "slot": "iphone-duo-outer",
       "caption": "Your log stays\n*on your phone*",
-      "out": "en/duo-outer-5.png",
-      "caption_pos": "top",
-      "bleed": true
-    },
-    {
-      "raw": "raw/en/duo-inner-workout.png",
-      "slot": "iphone-duo-inner-landscape",
-      "caption": "Log every set\n*in one tap*",
-      "out": "en/duo-inner-1.png",
-      "caption_pos": "top",
-      "bleed": true
-    },
-    {
-      "raw": "raw/en/duo-inner-completion.png",
-      "slot": "iphone-duo-inner-landscape",
-      "caption": "Know if you beat\n*last time*",
-      "out": "en/duo-inner-2.png",
-      "caption_pos": "bottom",
-      "bleed": false
-    },
-    {
-      "raw": "raw/en/duo-inner-stats.png",
-      "slot": "iphone-duo-inner-landscape",
-      "caption": "See your lifts\n*week by week*",
-      "out": "en/duo-inner-3.png",
-      "caption_pos": "top",
-      "bleed": true
-    },
-    {
-      "raw": "raw/da/duo-outer-workout.png",
-      "slot": "iphone-duo-outer",
-      "caption": "Log hvert sæt\n*med ét tryk*",
-      "out": "da/duo-outer-1.png",
-      "caption_pos": "top",
-      "bleed": true
-    },
-    {
-      "raw": "raw/da/duo-outer-home.png",
-      "slot": "iphone-duo-outer",
-      "caption": "[Betal én gang.]\nSå er appen din.\nIngen konto.",
-      "out": "da/duo-outer-2.png",
-      "caption_pos": "bottom",
-      "bleed": false
-    },
-    {
-      "raw": "raw/da/duo-outer-completion.png",
-      "slot": "iphone-duo-outer",
-      "caption": "Se om du slog\n*sidste gang*",
-      "out": "da/duo-outer-3.png",
-      "caption_pos": "top",
-      "bleed": true
-    },
-    {
-      "raw": "raw/da/duo-outer-stats.png",
-      "slot": "iphone-duo-outer",
-      "caption": "Se dine løft\n*uge for uge*",
-      "out": "da/duo-outer-4.png",
-      "caption_pos": "bottom",
-      "bleed": false
-    },
-    {
-      "raw": "raw/da/duo-outer-history.png",
-      "slot": "iphone-duo-outer",
-      "caption": "Din log bliver\n*på din telefon*",
-      "out": "da/duo-outer-5.png",
+      "out": "en/duo-5.png",
       "caption_pos": "top",
       "bleed": true
     },
@@ -112,23 +48,39 @@
       "raw": "raw/da/duo-inner-workout.png",
       "slot": "iphone-duo-inner-landscape",
       "caption": "Log hvert sæt\n*med ét tryk*",
-      "out": "da/duo-inner-1.png",
+      "out": "da/duo-1.png",
       "caption_pos": "top",
       "bleed": true
     },
     {
-      "raw": "raw/da/duo-inner-completion.png",
-      "slot": "iphone-duo-inner-landscape",
-      "caption": "Se om du slog\n*sidste gang*",
-      "out": "da/duo-inner-2.png",
+      "raw": "raw/da/duo-outer-home.png",
+      "slot": "iphone-duo-outer",
+      "caption": "[Betal én gang.]\nSå er appen din.\nIngen konto.",
+      "out": "da/duo-2.png",
       "caption_pos": "bottom",
       "bleed": false
+    },
+    {
+      "raw": "raw/da/duo-outer-completion.png",
+      "slot": "iphone-duo-outer",
+      "caption": "Se om du slog\n*sidste gang*",
+      "out": "da/duo-3.png",
+      "caption_pos": "top",
+      "bleed": true
     },
     {
       "raw": "raw/da/duo-inner-stats.png",
       "slot": "iphone-duo-inner-landscape",
       "caption": "Se dine løft\n*uge for uge*",
-      "out": "da/duo-inner-3.png",
+      "out": "da/duo-4.png",
+      "caption_pos": "bottom",
+      "bleed": false
+    },
+    {
+      "raw": "raw/da/duo-outer-history.png",
+      "slot": "iphone-duo-outer",
+      "caption": "Din log bliver\n*på din telefon*",
+      "out": "da/duo-5.png",
       "caption_pos": "top",
       "bleed": true
     }
