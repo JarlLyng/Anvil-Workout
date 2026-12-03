@@ -8,6 +8,7 @@ App Store Connect marketing screenshots, versioned per release. These are not si
 ```
 appstore/
   manifest.json     the set: raw capture, slot, caption, position per poster
+  manifest-duo.json the iPhone Duo set, composed into 1.12.0/
   raw/en, raw/da    the captures, so a set can be re-composed without re-shooting
   <version>/en, da  the composed posters to upload
   <version>/whats-new.md  the release notes, as approved (from 1.10.1)
@@ -19,6 +20,10 @@ first on the version page), three iPad 13" posters and two Apple Watch screens (
 416 × 496) per locale. Apple scales the 6.9" and 13" sets down to the
 smaller slots, and wants the same watch size in every locale. Superseded sets are deleted; git
 history keeps them.
+
+**`1.12.0/`** holds the iPhone Duo set for the version built with the iOS 27.1 SDK (#104): the
+five iPhone posters on the outer screen (`duo-outer-*`, 1398 × 2034) and the three iPad posters
+on the inner screen, unfolded in landscape (`duo-inner-*`, 2853 × 2007), with the same captions.
 
 ## Order
 
@@ -69,6 +74,15 @@ States: `set`, `rest`, `paused`, `done`; the set uses `set` and `rest`. `simctl 
 cannot write into this folder (macOS refuses the simulator access to it), so capture to a
 temporary folder and copy the files into `raw/`.
 
-The posters are then composed from `manifest.json` by a script that isn't in this repo. The
+The iPhone Duo set comes from the iPhone Duo simulator. It has two screens, so
+`simctl io screenshot` needs `--display`: `--display=1` is the outer screen and `--display=3` the
+inner one (`simctl io <device> enumerate` lists them). Folded, the outer screen is lit; unfolded,
+the inner screen shows the app in landscape, with the sidebar and the two-column workout. Reach
+Stats from Home (launch `-screen home`, then tap Stats), because launching straight into Stats can
+crash inside Swift Charts on this simulator (#115). The status bar picks up the region's time
+format when the simulator boots, so reboot it after changing the region, or the English set
+reads 09.41.
+
+The posters are then composed from `manifest.json` (and `manifest-duo.json`) by a script that isn't in this repo. The
 manifest records each poster's raw capture, slot, caption and caption position, so a set can be
 rebuilt from it with any compositing tool.
