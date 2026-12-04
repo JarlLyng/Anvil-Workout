@@ -97,7 +97,7 @@
         <span class="date">Last updated: December 2026</span>
 
         <h2>Summary</h2>
-        <p>Your workout history is stored on your device, and in your device backup if you use one. It is never uploaded or synced. The only thing the app sends is anonymous diagnostics, which are reports when something goes wrong and counts of finished workouts, logged sets and imports. None of it carries an ID or anything from your workouts, notes or Health data, you can turn it off, and the Diagnostics section below lists exactly what it contains.</p>
+        <p>Your workout history is stored on your device, and in your device backup if you use one. It is never uploaded or synced. The only thing the app sends is anonymous diagnostics, which are reports when something goes wrong and counts of finished workouts, logged sets and imports. Nothing in it identifies you or your device, and none of it comes from your workouts, notes or Health data. You can turn it off, and the Diagnostics section below lists what it contains.</p>
 
         <h2>Data storage</h2>
         <p>Your workout programs, session history and preferences are stored locally on your device using Apple's SwiftData framework. It is never uploaded or synced to any server. If you use iCloud Backup or back up to a computer, it is included in that backup, which Apple handles, not us. Each device keeps its own data; nothing syncs between your iPhone and iPad.</p>
@@ -110,15 +110,16 @@
         <p><strong>Reports.</strong> If the app crashes, hangs or hits an error, it sends a report. It also passes on Apple's own diagnostics about hangs, CPU use and disk writes. A report contains:</p>
         <ul>
             <li>Device model and OS version</li>
+            <li>The device's state at that moment, such as free memory, battery level, language and time zone</li>
             <li>App version and build number</li>
             <li>What went wrong: the error or the crash stack trace</li>
-            <li>Recent app activity leading up to it, such as which screen was open and that a workout was running, without the names of your programs or exercises or any numbers from them</li>
+            <li>Recent app activity leading up to it, such as which screen was open, that a workout was running or that Apple Health access wasn't granted, without the names of your programs or exercises or any numbers from them</li>
         </ul>
         <p><strong>Sessions.</strong> Each time you use the app, it sends whether the session ended normally or in a crash, so we can see how stable each version is.</p>
         <p><strong>Counts.</strong> The app counts finished workouts, logged sets and finished imports from Strong or Hevy. Like a report, a count carries the device model and the app and OS versions. A set also says whether it was logged on the phone or the watch, and an import says which app it came from. A count carries no exercise, program name, weight, reps or duration.</p>
-        <p>None of it carries an identifier. Every copy of the app reports as the same anonymous user, so no identifier ties one report, session or count to another, to your device or to you. Diagnostics never include your workouts, notes or Health data, and never a screenshot. Sentry is configured not to store IP addresses, and data is stored in its EU region.</p>
-        <p>Diagnostics are on until you turn them off. You can do that at any time in the app's Settings, under Privacy, with Send Anonymous Diagnostics, and it stops all of it straight away.</p>
-        <p>Versions up to 1.10.1 sent reports with a random identifier, created on your device the first time the app ran, so one problem was counted once rather than many times. It was not linked to your name, Apple ID or email. From 1.11.0 there is no identifier.</p>
+        <p>Nothing in it identifies your device or you. Every copy of the app reports as the same anonymous user, with no installation, device or advertising ID. The only IDs are random ones Sentry creates for a single launch or a single report, so it can tell which reports, sessions and counts came from the same launch. They are new every time the app starts and tie nothing to your device or to you. Diagnostics never include your workouts, notes or Health data, and never a screenshot. Sentry is configured not to store IP addresses, and data is stored in its EU region.</p>
+        <p>Diagnostics are on until you turn them off. You can do that at any time in the app's Settings, under Privacy, with Send Anonymous Diagnostics, and it stops all of it straight away. The last thing sent is the note that the session you were in has ended.</p>
+        <p>Versions up to 1.10.1 sent reports with a random identifier, created on your device the first time the app ran, so one problem was counted once rather than many times. It was not linked to your name, Apple ID or email. From 1.11.0 there is no such identifier.</p>
 
         <h2>Analytics</h2>
         <p>The app counts finished workouts, logged sets and imports anonymously, as described under Diagnostics. It has no ad tracking and no advertising identifier, and contains no ads.</p>
