@@ -18,7 +18,7 @@ account and no sync service.
 - **App Store:** [id6760627760](https://apps.apple.com/app/id6760627760)
 - **Price:** $2.99 USD one-time. No subscription, no in-app purchases, no ads.
 - **Family Sharing:** supported. Apple's listing says "Supports Family Sharing. Up to six family members can use this app with Family Sharing enabled." App Store Connect has no toggle for it on a paid app any more (#60), but a paid app's purchase is still shared with the family. Say it the way Apple does.
-- **Current version:** 1.10.1 (live 2026-10-18).
+- **Current version:** 1.11.0 (live 2026-12-07).
 - **License:** [MIT](LICENSE), like the sibling apps. It covers the code, not the Anvil name, brand or App Store listing.
 - **Repo status:** public since 2026-09-22. The Sentry token that leaked into git history was revoked beforehand and verified dead; the history is kept as is rather than rewritten (#63).
 - **Formerly:** Iron Workout. The Xcode project, targets, scheme, folder and bundle ID still carry the old name (#83). **Never change the bundle ID** `com.iamjarl.Iron-Workout` or the App Group `group.com.iamjarl.Iron-Workout`; both would orphan existing users.
@@ -140,6 +140,7 @@ The repo is public, so anything written here is written for that audience.
   - **Up to 1.10.1:** crash, hang and error reports only, with no workout names or numbers in breadcrumbs. These reports carry a per-installation identifier, so never call 1.10.1 or earlier "anonymous". 1.8.0 and earlier also sent a session record on every launch, and workout breadcrumbs carrying program and exercise names.
   - **From 1.11.0 (#129, #130):** anonymous by recipe. One shared user, `anonymous`, no installation ID, device ID or vendor-ID hash, and the SDK's `INSTALLATION` file pinned to the shared user. It adds crash-free sessions, MetricKit diagnostics and exactly three counts: `workout.finished`, `set.completed` (`source` phone or watch) and `import.finished` (`source` strong or hevy).
   - **Never sent:** nothing from the user's data, so no names, weights, reps, notes or record IDs. No performance tracing, screenshots or view hierarchy in release builds. Only call 1.11.0 and later anonymous.
+  - **Random IDs remain.** Every session still has a random `sid`, and reports and counts carry the launch's random `trace_id`; both are new on every launch. So copy says nothing identifies the user or the device, never that there is no ID at all (#132).
 - **Diagnostics are opt-out, not opt-in.** On by default; from 1.9.0 the switch in Settings turns them off, and it covers the sessions and counts too. Say it "can be turned off", never that it is "optional".
 - **No subscription and no in-app purchases.** Never describe the app as "free".
 
