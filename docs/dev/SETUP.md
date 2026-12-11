@@ -57,7 +57,7 @@ The `ModelContainer` in `Iron_WorkoutApp.swift` uses `.groupContainer(.identifie
 
 ## Sentry (anonymous diagnostics)
 
-The app uses [Sentry](https://sentry.io) (sentry-cocoa) for anonymous diagnostics: crash, hang and error reports, MetricKit diagnostics, crash-free sessions and three feature counts. `Iron Workout/Shared/Services/DiagnosticsService.swift` defines all of it, and the switch in Settings (Send Anonymous Diagnostics) turns all of it off straight away.
+The app uses [Sentry](https://sentry.io) (sentry-cocoa) for anonymous diagnostics: crash, hang and error reports, MetricKit diagnostics, crash-free sessions and three feature counts. The anonymous recipe lives in [IAMJARLDiagnostics](https://github.com/JarlLyng/iamjarl-diagnostics), the package IAMJARL's apps share (#140), which also pins sentry-cocoa. `Iron Workout/Shared/Services/DiagnosticsService.swift` holds Anvil's part: the switch, the three counts, the breadcrumbs and the system errors it drops. The switch in Settings (Send Anonymous Diagnostics) turns all of it off straight away.
 
 ### Configuration
 
@@ -69,31 +69,33 @@ Sentry DSN is **not hardcoded**. It's read from a `.xcconfig` file via build set
    ```
 2. Open `Iron Workout/Config/Secrets.xcconfig` and insert your DSN:
    ```
-   SENTRY_DSN = https://<your-key>@<host>.ingest.sentry.io/<project-id>
+   SENTRY_DSN = https:/$()/<your-key>@<host>.ingest.sentry.io/<project-id>
    ```
+   An xcconfig reads `//` as a comment, so the URL's `//` is written `/$()/`.
 3. The file is **gitignored** — never committed.
 
 ### How it works
 
 ```
-DeveloperSettings.xcconfig -> (#include? Secrets.xcconfig) -> Build Settings -> Info.plist -> SentryConfig.swift
+DeveloperSettings.xcconfig -> (#include? Secrets.xcconfig) -> Build Settings -> Info.plist -> IAMJARLDiagnostics
 ```
 
 - Target **Iron Workout** uses `Iron Workout/Config/DeveloperSettings.xcconfig` as base configuration. It optionally includes `Secrets.xcconfig` (same folder), which is gitignored.
 - `Info.plist` contains `$(SENTRY_DSN)` which Xcode expands from build settings.
-- `SentryConfig.swift` reads DSN from `Bundle.main.infoDictionary`.
-- If DSN is empty or missing, Sentry is not started — the app runs normally.
+- The IAMJARLDiagnostics package reads the DSN from the Info.plist key `SENTRY_DSN`.
+- If the DSN is missing or isn't a Sentry URL, Sentry is not started and the app runs normally. A Debug build logs why, once.
+- On Xcode Cloud, `ci_scripts/ci_post_xcodebuild.sh` runs the package's `check-dsn.sh` on every archive, and fails the build when the archived app has no Sentry URL in its Info.plist. Without it, a build could ship with diagnostics off and nothing would fail.
 - Sentry is not started when the app runs as the unit tests' host, so test runs send nothing.
 
 ### What is sent, and why it is anonymous
 
-Anonymous is a recipe, not Sentry's default. Out of the box sentry-cocoa sends a random installation ID as the user, as every session's `did` and on every metric, and a hash of the vendor ID (`contexts.app.device_app_hash`) on every event (#129). `DiagnosticsService` therefore:
+Anonymous is a recipe, not Sentry's default. Out of the box sentry-cocoa sends a random installation ID as the user, as every session's `did` and on every metric, and a hash of the vendor ID (`contexts.app.device_app_hash`) on every event (#129). The package therefore:
 
 1. puts one shared user, `anonymous`, on the initial scope, and sets it again in `beforeSend`, which in sentry-cocoa 9 sees every error, crash report, MetricKit diagnostic and trace;
 2. drops `contexts.app.device_app_hash` and `contexts.device.id` in `beforeSend`;
 3. keeps only the SDK's coarse facts (release, environment, OS, device model) and the app's own `source` attribute in `beforeSendMetric`, so a count never carries `user.id`;
 4. writes `anonymous` into the SDK's `INSTALLATION` file in Caches before the SDK starts, because a session's `did` always comes from that file, whatever user is set;
-5. keeps `sendDefaultPii` off, and in release builds has no screenshots, no view hierarchy and no performance tracing (`tracesSampleRate` 0);
+5. keeps `sendDefaultPii` off, and in release builds has no screenshots, no view hierarchy, no replay, no profiling and no performance tracing (`tracesSampleRate` 0);
 6. reports the environment as `development` for Debug and simulator builds, `testflight` for TestFlight (a sandbox receipt) and `production` only for App Store builds.
 
 The counts, all with `value` 1:
@@ -116,10 +118,12 @@ Points 3 and 4 lean on SDK internals, so check the outgoing payload after each u
 
 1. Run a small HTTP server on `127.0.0.1` that saves each POST body, gunzipped.
 2. Build Release for a simulator with `SENTRY_DSN=http://test@127.0.0.1:<port>/1` and `SENTRY_AUTH_TOKEN=` on the `xcodebuild` command line, over an install whose `Library/Caches/INSTALLATION` holds a random ID.
-3. Make it crash once, then launch it again, capture a message and a count, and send it to the background so the session ends and the metrics flush. A temporary launch-argument switch in `DiagnosticsService.start()` does this; don't commit it.
+3. Make it crash once, then launch it again, capture a message and a count, and send it to the background so the session ends and the metrics flush. A temporary launch-argument switch after `DiagnosticsService.startIfAllowed()` does this; don't commit it.
 4. Search every saved envelope for the old installation ID and for `device_app_hash`, and check that `user`, a metric's attributes and the session's `did` say `anonymous`.
 
 Last run: sentry-cocoa 9.34.0, 2026-11-15, on an install whose `INSTALLATION` held a random ID. A crash report, an error, a session and the three counts all said `anonymous`; the old ID and `device_app_hash` appeared nowhere. The first run found the app's bundle path, with its per-install container UUID, in stack frames and debug images, which is why `beforeSend` now replaces that UUID with a fixed one. The second run confirmed it, with the app's frames still marked as in-app.
+
+Run again 2026-12-11, with the IAMJARLDiagnostics package in place of the app's own code (#140), same SDK version. The crash report, a message, an error, the sessions and the three counts all said `anonymous`, and the `INSTALLATION` file held `anonymous` afterwards. The old ID, `device_app_hash` and both container UUIDs appeared nowhere, and the app's frames were still in-app. A HealthKit error with code 11 was dropped on the device, while an error in another domain came through.
 
 ### dSYM upload to Sentry (optional, recommended for production)
 

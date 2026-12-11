@@ -90,8 +90,7 @@ Iron Workout/
     │   ├── ScreenshotMode.swift           # Debug only: -screenshots -screen <name> for App Store captures (see appstore/README.md)
     │   ├── FeedbackMail.swift             # The Send Feedback mailto: link, with app and system version (pure, testable)
     │   ├── ReviewPrompt.swift             # When the completion screen asks for a review: each threshold once (pure, testable)
-    │   ├── PersistenceLogger.swift        # Structured logging for SwiftData save/fetch failures
-    │   └── SentryConfig.swift             # Reads DSN from Info.plist
+    │   └── PersistenceLogger.swift        # Structured logging for SwiftData save/fetch failures
     │
     ├── Watch/
     │   └── WatchContracts.swift           # Codable snapshot/action contracts (mirrored to watch targets)
@@ -266,6 +265,7 @@ These Codable contracts live in `Shared/Watch/WatchContracts.swift` and are **mi
 
 | Package | Version | Purpose |
 |---------|---------|--------|
+| [iamjarl-diagnostics](https://github.com/JarlLyng/iamjarl-diagnostics) | 1.0.0 | The anonymous diagnostics recipe IAMJARL's apps share; pins sentry-cocoa |
 | [sentry-cocoa](https://github.com/getsentry/sentry-cocoa) | 9.34.0 | Anonymous crash reports, sessions, MetricKit and feature counts |
 | [iamjarl-design](https://github.com/JarlLyng/iamjarl-design) | 1.35.4 | Design tokens (colors, spacing, typography) |
 | [phosphor-swift](https://github.com/phosphor-icons/swift) | 2.1.0 | Icon library |

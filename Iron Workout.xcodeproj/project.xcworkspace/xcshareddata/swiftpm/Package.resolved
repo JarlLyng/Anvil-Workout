@@ -1,5 +1,5 @@
 {
-  "originHash" : "3f66d5692e3dad34dbb5e47f6277e4bd0a6150f727ccfc1026c46c2f37442322",
+  "originHash" : "c3e85c199b07c23fac53b3aa24eeab3fa35a70deb8531a9a938da6c1320f8aa2",
   "pins" : [
     {
       "identity" : "iamjarl-design",
@@ -8,6 +8,14 @@
       "state" : {
         "revision" : "45c59c85e6922a493636f939848c3e97b894138a",
         "version" : "1.35.4"
+      }
+    },
+    {
+      "identity" : "iamjarl-diagnostics",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/JarlLyng/iamjarl-diagnostics",
+      "state" : {
+        "revision" : "26964401a5bd42295d1d9b8717c25e161a18fe88"
       }
     },
     {
