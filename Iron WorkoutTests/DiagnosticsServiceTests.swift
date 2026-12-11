@@ -2,9 +2,14 @@
 //  DiagnosticsServiceTests.swift
 //  Anvil WorkoutTests
 //
+//  The recipe's own tests (the shared user, no device IDs, the container path, the pinned
+//  installation file, the environment) live in the IAMJARLDiagnostics package (#140). These
+//  check that Anvil's switch, counts, breadcrumbs and ignored errors go through it.
+//
 
 import Testing
 import Foundation
+import IAMJARLDiagnostics
 import Sentry
 @testable import Iron_Workout
 
@@ -15,6 +20,12 @@ struct DiagnosticsServiceTests {
     private func makeDefaults() -> (UserDefaults, String) {
         let suite = "DiagnosticsServiceTests-\(UUID().uuidString)"
         return (UserDefaults(suiteName: suite)!, suite)
+    }
+
+    @Test("The switch keeps its key, so installs that turned it off stay off")
+    func switchKeepsItsKey() {
+        #expect(DiagnosticsService.preferenceKey == "crashReportingEnabled")
+        #expect(DiagnosticsService.diagnostics.options.preferenceKey == "crashReportingEnabled")
     }
 
     @Test("Crash reporting is on when the user has never touched the switch")
@@ -52,107 +63,6 @@ struct DiagnosticsServiceTests {
         // this is the guard against that coming back.
         #expect(crumb.data == nil)
     }
-}
-
-@Suite("DiagnosticsService anonymizing")
-struct DiagnosticsAnonymizingTests {
-
-    @Test("Every event reports the shared user and loses the device ID and vendor-ID hash")
-    func eventsAreAnonymous() {
-        let event = Event()
-        // What the SDK fills in when no user is set: a per-install ID.
-        event.user = User(userId: "8C1F2D3E-0000-4000-8000-123456789ABC")
-        event.context = [
-            "app": ["device_app_hash": "abc123", "app_version": "1.10.1"],
-            "device": ["id": "device-id", "model": "iPhone17,3"],
-        ]
-
-        DiagnosticsService.anonymize(event)
-
-        #expect(event.user?.userId == "anonymous")
-        #expect(event.context?["app"]?["device_app_hash"] == nil)
-        #expect(event.context?["device"]?["id"] == nil)
-        // Coarse facts stay, so a crash can still be read.
-        #expect(event.context?["app"]?["app_version"] as? String == "1.10.1")
-        #expect(event.context?["device"]?["model"] as? String == "iPhone17,3")
-    }
-
-    @Test("A transaction is anonymized the same way")
-    func transactionsAreAnonymous() {
-        let event: Event = Event()
-        event.user = User(userId: "installation-id")
-        event.context = ["app": ["device_app_hash": "abc123"]]
-
-        DiagnosticsService.anonymize(event)
-
-        #expect(event.user?.userId == "anonymous")
-        #expect(event.context?["app"]?["device_app_hash"] == nil)
-    }
-
-    @Test("The per-install container UUID is replaced in stack frames, debug images and exception values")
-    func containerPathsAreRedacted() {
-        let installPath = "/private/var/containers/Bundle/Application/3F2504E0-4F89-11D3-9A0C-0305E82C3301/Iron Workout.app/Iron Workout"
-        let fixedPath = "/private/var/containers/Bundle/Application/00000000-0000-0000-0000-000000000000/Iron Workout.app/Iron Workout"
-
-        let frame = Frame()
-        frame.package = installPath
-        let exception = Exception(value: "Could not open /var/mobile/Containers/Data/Application/3F2504E0-4F89-11D3-9A0C-0305E82C3301/Library/default.store", type: "NSCocoaErrorDomain")
-        exception.stacktrace = SentryStacktrace(frames: [frame], registers: [:])
-        let image = DebugMeta()
-        image.codeFile = installPath
-
-        let event = Event()
-        event.exceptions = [exception]
-        event.debugMeta = [image]
-        DiagnosticsService.anonymize(event)
-
-        #expect(frame.package == fixedPath)
-        #expect(image.codeFile == fixedPath)
-        #expect(exception.value == "Could not open /var/mobile/Containers/Data/Application/00000000-0000-0000-0000-000000000000/Library/default.store")
-        // A system framework's path has no container UUID and is left alone.
-        #expect(DiagnosticsService.redactContainerPaths("/usr/lib/system/libdispatch.dylib") == "/usr/lib/system/libdispatch.dylib")
-    }
-
-    @Test("A count keeps only coarse facts and its source, never a user")
-    func metricAttributesAreFiltered() {
-        let attributes: [String: SentryAttributeContent] = [
-            "user.id": .string("installation-id"),
-            "user.email": .string("someone@example.com"),
-            "sentry.replay_id": .string("replay"),
-            "custom.anything": .string("value"),
-            "source": .string("watch"),
-            "sentry.release": .string("1.10.1"),
-            "sentry.environment": .string("production"),
-            "os.version": .string("27.1"),
-            "device.model": .string("iPhone17,3"),
-        ]
-
-        let kept = DiagnosticsService.allowedAttributes(attributes)
-
-        #expect(Set(kept.keys) == ["source", "sentry.release", "sentry.environment", "os.version", "device.model"])
-    }
-
-    @Test("The installation file holds the shared user, replacing a random ID")
-    func installationIDIsPinned() throws {
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("DiagnosticsTests-\(UUID().uuidString)")
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let file = directory.appendingPathComponent("INSTALLATION")
-
-        // A fresh install: no directory yet.
-        DiagnosticsService.pinInstallationID(cacheDirectoryPath: directory.path)
-        #expect(try String(contentsOf: file, encoding: .utf8) == "anonymous")
-
-        // An existing install, where the SDK already wrote a random ID.
-        try Data(UUID().uuidString.utf8).write(to: file)
-        DiagnosticsService.pinInstallationID(cacheDirectoryPath: directory.path)
-        #expect(try String(contentsOf: file, encoding: .utf8) == "anonymous")
-    }
-
-    @Test("Test and simulator builds never report as production")
-    func environmentIsNotProduction() {
-        #expect(DiagnosticsService.environment == "development")
-    }
 
     @Test("Counts do nothing when Sentry isn't running")
     func countsAreSilentWhenOff() {
@@ -161,5 +71,84 @@ struct DiagnosticsAnonymizingTests {
         DiagnosticsService.countWorkoutFinished()
         DiagnosticsService.countSetCompleted(from: .watch)
         DiagnosticsService.countImportFinished(from: .hevy)
+    }
+}
+
+@Suite("Anvil's counts")
+struct AnvilCountTests {
+
+    @Test("Exactly three counts, with the names the privacy policy lists")
+    func names() {
+        #expect(AnvilCount.workoutFinished.name == "workout.finished")
+        #expect(AnvilCount.setCompleted(.phone).name == "set.completed")
+        #expect(AnvilCount.importFinished(.strong).name == "import.finished")
+    }
+
+    @Test("The only attribute of Anvil's own is source, with fixed values")
+    func attributes() {
+        #expect(AnvilCount.attributeKeys == ["source"])
+        #expect(AnvilCount.workoutFinished.attributes.isEmpty)
+        #expect(AnvilCount.setCompleted(.phone).attributes == ["source": "phone"])
+        #expect(AnvilCount.setCompleted(.watch).attributes == ["source": "watch"])
+        #expect(AnvilCount.importFinished(.strong).attributes == ["source": "strong"])
+        #expect(AnvilCount.importFinished(.hevy).attributes == ["source": "hevy"])
+    }
+}
+
+@Suite("What Anvil's builds send")
+struct AnvilSentryOptionsTests {
+
+    private let options = DiagnosticsService.diagnostics.makeSentryOptions(
+        dsn: "https://abc123@o123.ingest.de.sentry.io/456"
+    )
+
+    @Test("Sessions and MetricKit are on, and test and simulator builds aren't production")
+    func sessionsAndEnvironment() {
+        #expect(options.enableAutoSessionTracking)
+        #expect(options.enableMetricKit)
+        #expect(options.environment == "development")
+    }
+
+    @Test("Every event goes out as the shared user")
+    func sharedUser() throws {
+        let event = Event()
+        event.user = User(userId: "installation-id")
+        let sent = try #require(options.beforeSend?(event))
+        #expect(sent.user?.userId == "anonymous")
+    }
+
+    @Test(
+        "System errors Anvil can't act on are dropped on the device",
+        arguments: [
+            ("_UIViewServiceHostSessionErrorDomain", "Code: 1"),
+            ("FBSOpenApplicationServiceErrorDomain", "Code: 1"),
+            ("FBSOpenApplicationErrorDomain", "Code: 1"),
+            ("com.apple.healthkit", "Code: 11"),
+            ("com.apple.ActivityKit.ActivityAuthorization", "unsupportedTarget"),
+            ("WCErrorDomain", "Code: 7005"),
+            ("WCErrorDomain", "Code: 7006"),
+            ("WCErrorDomain", "Code: 7007"),
+            ("WCErrorDomain", "Code: 7014"),
+        ]
+    )
+    func ignoredErrorsAreDropped(type: String, value: String) {
+        let event = Event()
+        event.exceptions = [Exception(value: value, type: type)]
+        #expect(options.beforeSend?(event) == nil)
+    }
+
+    @Test(
+        "Other errors in the same domains still come through",
+        arguments: [
+            ("com.apple.healthkit", "Code: 5"),
+            ("com.apple.ActivityKit.ActivityAuthorization", "denied"),
+            ("WCErrorDomain", "Code: 7001"),
+            ("NSCocoaErrorDomain", "Code: 11"),
+        ]
+    )
+    func otherErrorsComeThrough(type: String, value: String) {
+        let event = Event()
+        event.exceptions = [Exception(value: value, type: type)]
+        #expect(options.beforeSend?(event) != nil)
     }
 }

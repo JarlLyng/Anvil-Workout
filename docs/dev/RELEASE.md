@@ -74,6 +74,8 @@ Google's guidance requires structured data and metadata to stay accurate, and
   `ci_scripts/ci_post_clone.sh`, which regenerates the gitignored
   `Secrets.xcconfig` and installs `sentry-cli`. Check the build log for
   "Secrets.xcconfig generated" — without it the build ships without crash reporting.
+  `ci_scripts/ci_post_xcodebuild.sh` then fails the archive if its app has no
+  Sentry URL in its Info.plist, so that can no longer happen quietly.
 - Watch the build in Xcode (Report Navigator → Cloud) or App Store Connect.
 - **Manual fallback** (Xcode Cloud down or credits exhausted): Xcode →
   Product → Archive (Release scheme) → Distribute App → App Store Connect.

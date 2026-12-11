@@ -16,6 +16,7 @@
 		2F0B867F2F8DAB4700078716 /* IronWorkoutWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2F0B86692F8DAB4300078716 /* IronWorkoutWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2F60ACDA2F65A7C400B0CB5C /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = A1B2C3D42E5F6789012345AC /* Sentry */; };
 		2F60ACDB2F65A7C400B0CB5C /* IAMJARLDesignTokens in Frameworks */ = {isa = PBXBuildFile; productRef = B2C3D42E5F6789012345AB02 /* IAMJARLDesignTokens */; };
+		C3D4E5F6A7B8C9D0E1F2A303 /* IAMJARLDiagnostics in Frameworks */ = {isa = PBXBuildFile; productRef = C3D4E5F6A7B8C9D0E1F2A302 /* IAMJARLDiagnostics */; };
 		2FC2F7D32F806938009E294F /* PhosphorSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 2F2546FC2F675BE400BB5A6C /* PhosphorSwift */; };
 /* End PBXBuildFile section */
 
@@ -276,6 +277,7 @@
 				2FC2F7D32F806938009E294F /* PhosphorSwift in Frameworks */,
 				2F60ACDA2F65A7C400B0CB5C /* Sentry in Frameworks */,
 				2F60ACDB2F65A7C400B0CB5C /* IAMJARLDesignTokens in Frameworks */,
+				C3D4E5F6A7B8C9D0E1F2A303 /* IAMJARLDiagnostics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -483,6 +485,7 @@
 				A1B2C3D42E5F6789012345AC /* Sentry */,
 				B2C3D42E5F6789012345AB02 /* IAMJARLDesignTokens */,
 				2F2546FC2F675BE400BB5A6C /* PhosphorSwift */,
+				C3D4E5F6A7B8C9D0E1F2A302 /* IAMJARLDiagnostics */,
 			);
 			productName = "Iron Workout";
 			productReference = 2F60AB682F64DAEC00B0CB5C /* Iron Workout.app */;
@@ -587,6 +590,7 @@
 				A1B2C3D42E5F6789012345AB /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
 				B2C3D42E5F6789012345AB01 /* XCRemoteSwiftPackageReference "iamjarl-design" */,
 				2F2546FB2F675BE400BB5A6C /* XCRemoteSwiftPackageReference "swift" */,
+				C3D4E5F6A7B8C9D0E1F2A301 /* XCRemoteSwiftPackageReference "iamjarl-diagnostics" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2F60AB692F64DAEC00B0CB5C /* Products */;
@@ -1480,6 +1484,14 @@
 				minimumVersion = 1.35.4;
 			};
 		};
+		C3D4E5F6A7B8C9D0E1F2A301 /* XCRemoteSwiftPackageReference "iamjarl-diagnostics" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/JarlLyng/iamjarl-diagnostics";
+			requirement = {
+				kind = revision;
+				revision = 26964401a5bd42295d1d9b8717c25e161a18fe88;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1497,6 +1509,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = B2C3D42E5F6789012345AB01 /* XCRemoteSwiftPackageReference "iamjarl-design" */;
 			productName = IAMJARLDesignTokens;
+		};
+		C3D4E5F6A7B8C9D0E1F2A302 /* IAMJARLDiagnostics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C3D4E5F6A7B8C9D0E1F2A301 /* XCRemoteSwiftPackageReference "iamjarl-diagnostics" */;
+			productName = IAMJARLDiagnostics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
