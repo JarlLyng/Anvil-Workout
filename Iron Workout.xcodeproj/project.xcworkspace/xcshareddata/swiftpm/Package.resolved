@@ -15,7 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/JarlLyng/iamjarl-diagnostics",
       "state" : {
-        "revision" : "26964401a5bd42295d1d9b8717c25e161a18fe88"
+        "revision" : "1019e89cd168ea9cdf5076d885aefbaaebef0daa",
+        "version" : "1.0.0"
       }
     },
     {

@@ -1488,8 +1488,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/JarlLyng/iamjarl-diagnostics";
 			requirement = {
-				kind = revision;
-				revision = 26964401a5bd42295d1d9b8717c25e161a18fe88;
+				kind = exactVersion;
+				version = 1.0.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
