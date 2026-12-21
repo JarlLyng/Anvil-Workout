@@ -5,8 +5,9 @@ for release; it reaches the App Store after review.
 
 ## 1.12.0 (unreleased)
 
-- The diagnostics setup moved into a package IAMJARL's apps share (#140). The app sends exactly
-  what 1.11.0 sends, and a build without the diagnostics key can no longer ship by mistake.
+- The diagnostics setup moved into a package built for all of IAMJARL's apps, with Anvil the first
+  to use it (#140). The app sends exactly what 1.11.0 sends, and a build without the diagnostics
+  key can no longer ship by mistake.
 
 ## 1.11.0 (2026-11-29)
 

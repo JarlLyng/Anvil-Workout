@@ -1,4 +1,4 @@
-1.12.0 changes nothing on screen. Diagnostics now come from a package IAMJARL's apps share, and should send exactly what 1.11.0 sent. What to try:
+1.12.0 changes nothing on screen. Diagnostics now run on a package built for all of IAMJARL's apps, with Anvil the first to use it, and should send exactly what 1.11.0 sent. What to try:
 
 - Run a workout on the phone and the watch, with a superset and rest, and finish it. Import from Strong or Hevy.
 - Settings, under Privacy: turning off Send Anonymous Diagnostics should still stop crash reports and the counts straight away, and turning it on again should start them.
