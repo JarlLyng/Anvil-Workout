@@ -1,6 +1,5 @@
-1.11.0 makes diagnostics anonymous and makes colours easier to read in light mode. What to try:
+1.12.0 changes nothing on screen. Diagnostics now come from a package IAMJARL's apps share, and should send exactly what 1.11.0 sent. What to try:
 
-- Settings, under Privacy: the switch is now called Send Anonymous Diagnostics. Turning it off stops crash reports and the counts straight away.
-- In light mode on a fresh install, onboarding's Next and Continue buttons and its back arrow should be the same deeper purple as the rest of the app, with white text that is easy to read. The file picker behind Import from Strong or Hevy uses that purple too.
-- In light mode, warm-up sets, supersets, exercise notes, plate warnings, records, checkmarks, the End button and the rest timer's bar should use a darker orange, green or red that is easy to read on white.
-- Everything else should work as in 1.10.1: run a workout on the phone and the watch, finish it, and import from Strong or Hevy.
+- Run a workout on the phone and the watch, with a superset and rest, and finish it. Import from Strong or Hevy.
+- Settings, under Privacy: turning off Send Anonymous Diagnostics should still stop crash reports and the counts straight away, and turning it on again should start them.
+- On iPhone Duo, fold and unfold during a workout. It should carry on as in 1.11.0.
