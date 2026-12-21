@@ -119,10 +119,7 @@ before writing about a feature or changing one.**
 - **Export covers sessions, exercises and sets only.** Not programs, not the weekly plan, not custom exercise definitions.
 - **No timed or distance sets.** Planks, carries and cardio cannot be represented; `PerformedSet` stores reps and weight. The importer reports these as skipped rather than inventing values.
 - **No ads, no tracking, no analytics SDK or ID.** The only outbound traffic is Sentry, all of it defined in `DiagnosticsService` and the shared IAMJARLDiagnostics package it uses (#140).
-  - **Up to 1.10.1:** crash, hang and error reports only, with no workout names or numbers in breadcrumbs. These reports carry a per-installation identifier, so never call 1.10.1 or earlier "anonymous". 1.8.0 and earlier also sent a session record on every launch, and workout breadcrumbs carrying program and exercise names.
-  - **From 1.11.0 (#129, #130):** anonymous by recipe. One shared user, `anonymous`, no installation ID, device ID or vendor-ID hash, and the SDK's `INSTALLATION` file pinned to the shared user. It adds crash-free sessions, MetricKit diagnostics and exactly three counts: `workout.finished`, `set.completed` (`source` phone or watch) and `import.finished` (`source` strong or hevy).
-  - **Never sent:** nothing from the user's data, so no names, weights, reps, notes or record IDs. No performance tracing, screenshots or view hierarchy in release builds. Only call 1.11.0 and later anonymous.
-  - **Random IDs remain.** Every session still has a random `sid`, and reports and counts carry the launch's random `trace_id`; both are new on every launch. So copy says nothing identifies the user or the device, never that there is no ID at all (#132).
+  Only 1.11.0 and later may be called anonymous, and random per-launch IDs remain, so never write that there is no ID at all. What each version sends is in `specs/diagnostics.md`.
 - **Diagnostics are opt-out, not opt-in.** On by default; from 1.9.0 the switch in Settings turns them off, and it covers the sessions and counts too. Say it "can be turned off", never that it is "optional".
 - **No subscription and no in-app purchases.** Never describe the app as "free".
 
@@ -148,8 +145,7 @@ design system) are in `specs/gotchas.md`.
 - The Sentry script phase must come after "Embed Foundation Extensions" to avoid a dependency cycle.
 - **An archive without a DSN fails on Xcode Cloud.** `ci_scripts/ci_post_xcodebuild.sh` runs IAMJARLDiagnostics' `check-dsn.sh` on the archived app's Info.plist. If it fails, fix the `SENTRY_DSN` secret or `ci_post_clone.sh`; never remove the check to get a build through.
 - New files are picked up automatically (`PBXFileSystemSynchronizedRootGroup`); no pbxproj editing needed.
-- **Anonymous is a recipe, not Sentry's default.** Out of the box sentry-cocoa sends an installation ID as the user, as every session's `did` and on every metric. The recipe lives in the IAMJARLDiagnostics package, which pins sentry-cocoa. After moving to a new version of either, rerun the envelope test in `docs/dev/SETUP.md` before shipping.
-- **Privacy copy must match what the SDK sends.** Before writing any privacy claim on the site or in the privacy policy, read `DiagnosticsService.swift`, the IAMJARLDiagnostics version it pins, and every `addBreadcrumb`, `setExtra` and `capture` call. Site copy describes the **released** app, not `main`: Pages deploys `main` at once, so change privacy copy only when the release carrying the change is live. The site once said "no workout data" while three breadcrumbs sent program and exercise names, and "only on crash" while session tracking reported every launch.
+- **Diagnostics and privacy copy:** read `specs/diagnostics.md` before touching `DiagnosticsService`, moving to a new IAMJARLDiagnostics or sentry-cocoa version, or writing any privacy claim. Site copy describes the **released** app, not `main`.
 
 ## Workflow
 
