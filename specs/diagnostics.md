@@ -5,8 +5,8 @@ about it. Read this before you touch `DiagnosticsService`, move to a new version
 IAMJARLDiagnostics package or sentry-cocoa, or write any privacy claim on the site, in the privacy
 policy or in App Store text.
 
-The only outbound traffic is Sentry, all of it defined in `DiagnosticsService` and the shared
-IAMJARLDiagnostics package it uses (#140). Diagnostics are on by default and can be turned off in
+The only outbound traffic is Sentry, all of it defined in `DiagnosticsService` and, from 1.12.0,
+the shared IAMJARLDiagnostics package it uses (#140). Diagnostics are on by default and can be turned off in
 Settings; that rule, and the rest of what the app does not do, is in `AGENTS.md` under "Features
 that do NOT exist".
 
@@ -15,6 +15,7 @@ that do NOT exist".
 - **Up to 1.10.1:** crash, hang and error reports only, with no workout names or numbers in breadcrumbs. These reports carry a per-installation identifier, so never call 1.10.1 or earlier "anonymous". 1.8.0 and earlier also sent a session record on every launch, and workout breadcrumbs carrying program and exercise names.
 - **From 1.11.0 (#129, #130):** anonymous by recipe. One shared user, `anonymous`, no installation ID, device ID or vendor-ID hash, and the SDK's `INSTALLATION` file pinned to the shared user. It adds crash-free sessions, MetricKit diagnostics and exactly three counts: `workout.finished`, `set.completed` (`source` phone or watch) and `import.finished` (`source` strong or hevy).
 - **Never sent:** nothing from the user's data, so no names, weights, reps, notes or record IDs. No performance tracing, screenshots or view hierarchy in release builds. Only call 1.11.0 and later anonymous.
+- **From 1.12.0 (#140):** the same as 1.11.0, through the shared IAMJARLDiagnostics package pinned to an exact version. An archive whose app has no Sentry URL fails on Xcode Cloud.
 - **Random IDs remain.** Every session still has a random `sid`, and reports and counts carry the launch's random `trace_id`; both are new on every launch. So copy says nothing identifies the user or the device, never that there is no ID at all (#132).
 
 ## Gotchas

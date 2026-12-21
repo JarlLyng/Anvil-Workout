@@ -3,7 +3,7 @@
 What changed in each version of Anvil Workout, newest first. Dates are when a version was tagged
 for release; it reaches the App Store after review.
 
-## Unreleased
+## 1.12.0 (unreleased)
 
 - The diagnostics setup moved into a package IAMJARL's apps share (#140). The app sends exactly
   what 1.11.0 sends, and a build without the diagnostics key can no longer ship by mistake.

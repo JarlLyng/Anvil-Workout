@@ -118,7 +118,7 @@ before writing about a feature or changing one.**
 - **Import reads Strong and Hevy only**, and it does **not** read Anvil's own CSV export. Export and import are not a round trip.
 - **Export covers sessions, exercises and sets only.** Not programs, not the weekly plan, not custom exercise definitions.
 - **No timed or distance sets.** Planks, carries and cardio cannot be represented; `PerformedSet` stores reps and weight. The importer reports these as skipped rather than inventing values.
-- **No ads, no tracking, no analytics SDK or ID.** The only outbound traffic is Sentry, all of it defined in `DiagnosticsService` and the shared IAMJARLDiagnostics package it uses (#140).
+- **No ads, no tracking, no analytics SDK or ID.** The only outbound traffic is Sentry, all of it defined in `DiagnosticsService` and, from 1.12.0, the shared IAMJARLDiagnostics package it uses (#140).
   Only 1.11.0 and later may be called anonymous, and random per-launch IDs remain, so never write that there is no ID at all. What each version sends is in `specs/diagnostics.md`.
 - **Diagnostics are opt-out, not opt-in.** On by default; from 1.9.0 the switch in Settings turns them off, and it covers the sessions and counts too. Say it "can be turned off", never that it is "optional".
 - **No subscription and no in-app purchases.** Never describe the app as "free".
