@@ -1,8 +1,8 @@
 # Features
 
-What Anvil Workout does, in detail, for the version named in `AGENTS.md`. Read this before writing
-about a feature or changing one. Be precise and do not invent features. What the app does **not**
-do is listed in `AGENTS.md` under "Features that do NOT exist"; check both.
+What Anvil Workout does, in detail, as of the newest version in `CHANGELOG.md`. Read this before
+writing about a feature or changing one. Be precise and do not invent features. What the app does
+**not** do is listed in `AGENTS.md` under "Features that do NOT exist"; check both.
 
 Keep this file current: update it in the change that adds, changes or removes a feature, with the
 version in brackets once it ships.

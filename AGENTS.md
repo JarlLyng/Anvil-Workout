@@ -16,7 +16,6 @@ account and no sync service.
 - **Developer:** [IAMJARL](https://iamjarl.com), never the full personal name in copy or docs (`BRAND_LEGAL.md` in the hub). `LICENSE` names the legal person behind the sole proprietorship on purpose; do not "fix" it.
 - **Website:** [anvilworkout.iamjarl.com](https://anvilworkout.iamjarl.com). **App Store:** [id6760627760](https://apps.apple.com/app/id6760627760)
 - **Price:** $2.99 USD one-time. No subscription, no in-app purchases, no ads. Never "free" in copy, metadata or structured data; "subscription-free" is fine. Family Sharing is supported; say it the way Apple's listing does (`specs/features.md`).
-- **Current version:** 1.11.0 (live 2026-12-07).
 - **License:** [MIT](LICENSE) for the code, not the Anvil name, brand or App Store listing.
 - **Repo status:** public since 2026-09-22. The Sentry token that leaked into git history was revoked and verified dead before that; the history stays as is (#63).
 - **Formerly:** Iron Workout, and the Xcode project, targets, scheme, folder and bundle ID still say so (#83). **Never change the bundle ID** `com.iamjarl.Iron-Workout` or the App Group `group.com.iamjarl.Iron-Workout`; both would orphan existing users.
@@ -160,5 +159,7 @@ without a DSN. HealthKit needs a physical device.
 
 ## Keep this file current
 
-When the app ships a version, changes price or OS floor, or gains or loses a feature, update this
-file and `specs/features.md` in the same change. A stale agent file is worse than none.
+When the app changes price or OS floor, or gains or loses a feature, update this file and
+`specs/features.md` in the same change. A stale agent file is worse than none. Keep status out of
+it: release and review states, versions and plans go stale within days, and live in
+`CHANGELOG.md`, the tags, GitHub and the hub.
