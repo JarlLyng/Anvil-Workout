@@ -2,6 +2,8 @@
 *.xcodeproj/xcuserdata/
 *.xcodeproj/project.xcworkspace/xcuserdata/
 DerivedData/
+build/
+.build/
 *.pbxuser
 *.mode1v3
 *.mode2v3

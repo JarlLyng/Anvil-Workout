@@ -157,6 +157,12 @@ design system) are in `specs/gotchas.md`.
 Open `Iron Workout.xcodeproj`, scheme Iron Workout, any simulator. No extra config: Sentry runs
 without a DSN. HealthKit needs a physical device.
 
+- **One build folder.** Build in Xcode's default place, not with `-derivedDataPath` into the checkout.
+  If a second one is needed, it goes under `build/` with `-clonedSourcePackagesDirPath build/packages`,
+  never shared with another project. Move a build folder you made to the Trash when the work is
+  merged, after looking inside; keep captures and scripts elsewhere. (Each package folder unpacks
+  several GB.)
+
 ## Keep this file current
 
 When the app changes price or OS floor, or gains or loses a feature, update this file and
