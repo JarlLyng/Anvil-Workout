@@ -35,7 +35,7 @@ jobs:
       # sitemap has none, so a date is never hand-written or the build date.
       - name: Date the sitemap from git
         run: python3 Scripts/date_sitemap.py
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
