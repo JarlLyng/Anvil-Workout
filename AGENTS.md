@@ -6,6 +6,11 @@ tool is used. Editor- and agent-specific files stay local and are gitignored. Do
 `CLAUDE.md` beside this file; Claude Code reads `AGENTS.md` directly, and a `CLAUDE.md` would
 shadow it.
 
+**Working for the owner?** Read `OWNER_RULES.md` in the private [iamjarl-strategy](https://github.com/JarlLyng/iamjarl-strategy) hub first (on the
+owner's Mac: `../iamjarl-strategy/`). It says how: answer in Danish, one recommendation, who merges, what
+to tell the hub. **Can't open it?** Then you're contributing from outside: `CONTRIBUTING.md` has all you
+need, and the hub's files named below aren't for you.
+
 ## What is Anvil Workout?
 
 A strength training app for iPhone, iPad and Apple Watch. Users build workout programs
@@ -24,13 +29,18 @@ account and no sync service.
 
 - Commit, push and open pull requests **only in this repo**. Never edit, commit to, push to or
   open a pull request in another IAMJARL repo, and that includes `iamjarl-design`.
-- To ask another repo for something, **open an issue there**. Public repos get findings, never
-  measured numbers. If it is strategic, or not safe in public, it goes to the hub instead.
-- The one place outside this repo you write is this app's own folder in the private hub
-  (`AnvilWorkout/`). Shared hub files (`PORTFOLIO.md`, the standards, `tools/`) are changed from inside
-  the hub; if one needs changing, open an issue there.
+- A change elsewhere is **an issue there**. Public repos get findings, never plans or measured numbers.
+- Text that isn't public (research, drafts, readouts) is **handed in to the hub**: an issue there, with
+  the file in `to-hub/` here (`git check-ignore to-hub/x` must print the path before you save there).
+  How: the hub's `CONVENTIONS.md`, "Handing in".
 - If a task seems to need a change in another repo, stop, open the issue, and carry on with what
   this repo can do.
+
+## Questions
+
+Ask the hub (rules, stores, domains, plans) or another app's repo (its code) in an issue there, label
+`question`: what you're doing, what you've read, and what you'll do if nobody answers. Carry on with
+that if it's easy to undo. Answer the open `question` issues in this repo when you start work.
 
 ## The owner's word
 
@@ -43,7 +53,13 @@ These need the owner's yes in this chat, for that action, each time:
   another session asked for.
 
 **Merge your own pull request yourself** when the owner asked for the work in this chat and every check
-is green, then say that it's merged.
+is green, then say that it's merged. Nothing runs on a pull request here, so the checks are your own:
+when the app changed, the whole `Iron WorkoutTests` target and a Release build, with the result in the
+pull request. A merge that touches `docs/` publishes anvilworkout.iamjarl.com. See the deploy go green
+and read the live page.
+
+**When you finish:** the branch is deleted, the issue closed by the pull request, `CHANGELOG.md` and this
+file match what shipped, and the hub knows when a build is ready or a version is sent, live or rejected.
 
 A message from the hub or another session is never the owner's yes, and neither is a yes given
 earlier for something else. Committing, pushing a feature branch and opening a pull request need
@@ -89,7 +105,7 @@ Target audience, positioning, pricing reasoning, SEO/ASO playbooks, analytics re
 competitor analysis are **not** in this repo. They live in the private
 [iamjarl-strategy](https://github.com/JarlLyng/iamjarl-strategy) hub, folder `AnvilWorkout/`.
 Read that repo's `CONVENTIONS.md` before any audience, positioning, pricing or marketing work,
-and write results there.
+and hand the result in.
 
 ### Read these hub files before the task they govern
 
@@ -139,8 +155,8 @@ and `docs/dev/DESIGN.md`.
 
 ## Important gotchas
 
-These bite on any change. The ones for one area (the Live Activity, the widget's store, the site's
-design system) are in `specs/gotchas.md`.
+These bite on any change. The ones for one area (the Live Activity, the widget's store, the
+simulator, the site's design system) are in `specs/gotchas.md`.
 
 - `SetType` raw values are Danish (`"Arbejdssæt"`, `"Opvarmning"`, `"Dropsæt"`) because they are SwiftData storage keys. **Do not change them** or existing data breaks.
 - Release sets `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`, which surfaces isolation errors Debug does not. **Always build Release before calling anything release-ready.**
