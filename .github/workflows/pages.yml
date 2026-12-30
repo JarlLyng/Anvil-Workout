@@ -36,7 +36,7 @@ jobs:
       - name: Date the sitemap from git
         run: python3 Scripts/date_sitemap.py
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
       - id: deployment
