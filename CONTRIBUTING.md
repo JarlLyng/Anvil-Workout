@@ -20,8 +20,8 @@ repo accepts.
 - **Large pull requests without an issue first.** Open an issue so we can talk about whether it
   fits.
 - **Refactors that don't fix a bug or unblock a feature.**
-- **New dependencies.** The app has three: Sentry, PhosphorSwift and the IAMJARL design tokens.
-  Adding one needs a strong case.
+- **New dependencies.** The app has four: Sentry, IAMJARL's shared diagnostics package, PhosphorSwift
+  and the IAMJARL design tokens. Adding one needs a strong case.
 
 ## Principles
 

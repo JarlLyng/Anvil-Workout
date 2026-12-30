@@ -38,8 +38,8 @@ Google's guidance requires structured data and metadata to stay accurate, and
 
 - `docs/index.html` JSON-LD: **`softwareVersion`** and add any new features to **`featureList`**.
 - `docs/llms.txt`: add new features under **Key features**.
-- `docs/index.html` **roadmap section**: move the shipped items to "Recently shipped"
-  (with the new version tag) and refresh "Coming next" with what is actually in development.
+- `docs/index.html` **version table** (`home-version`): add a row for the new version at the top and
+  drop the oldest, so it shows the latest four.
 - Keep JSON-LD valid. (Google ignores `llms.txt`; keep it only for other AI engines.)
 
 ## 3. Verify — Release config, then full test target
@@ -63,6 +63,8 @@ Google's guidance requires structured data and metadata to stay accurate, and
 
 ## 4. Build and upload (Xcode Cloud)
 
+- First write what testers should try in `TestFlight/WhatToTest.en-US.txt`. Xcode Cloud sends the
+  file with the build, so a later commit doesn't change the text of a build already made.
 - Merge `main` into `release` and push — that triggers the Xcode Cloud workflow,
   which archives the iOS app (watch app + widgets are embedded) and delivers the
   build to App Store Connect:
@@ -76,7 +78,12 @@ Google's guidance requires structured data and metadata to stay accurate, and
   "Secrets.xcconfig generated" — without it the build ships without crash reporting.
   `ci_scripts/ci_post_xcodebuild.sh` then fails the archive if its app has no
   Sentry URL in its Info.plist, so that can no longer happen quietly.
-- Watch the build in Xcode (Report Navigator → Cloud) or App Store Connect.
+- Watch the build in Xcode (Report Navigator → Cloud) or App Store Connect. The archive is also a
+  check on the release commit, which `gh` can read. It doesn't carry the build number; only App
+  Store Connect does.
+  ```bash
+  gh api repos/JarlLyng/Anvil-Workout/commits/<sha>/check-runs --jq '.check_runs[]|"\(.name) \(.status) \(.conclusion)"'
+  ```
 - **Manual fallback** (Xcode Cloud down or credits exhausted): Xcode →
   Product → Archive (Release scheme) → Distribute App → App Store Connect.
   The archive triggers `Scripts/sentry-upload-dsyms.sh` locally; the dSYM
@@ -89,24 +96,28 @@ Google's guidance requires structured data and metadata to stay accurate, and
   storefront copy can be Danish). Follow the voice rules: no em-dashes, pay-once framing,
   never "free". Short feature lists are fine here — App Store descriptions and release notes
   are explicitly carved out of the no-bullets rule (that ban is for posts and replies).
+- Keep the approved text in `appstore/<version>/whats-new.md`.
 - Update screenshots if the UI changed materially.
 - **Apply any pending App Store metadata** (subtitle, keyword field, localizations,
   description tweaks). These are version-locked, so a release is the only time they take
   effect.
-- Submit for review.
+- Set the version to be released manually, so the day is ours to pick and the §2 site branch can
+  follow it. Then submit for review.
 
 ## 6. Tag the release
 
 After the release commit is pushed, change the version's `CHANGELOG.md` entry from
 "(unreleased)" to the tag date, then tag:
 ```bash
-git tag -a vX.Y.Z -m "Anvil Workout X.Y.Z (build N)"
+git tag -a vX.Y.Z <sha> -m "Anvil Workout X.Y.Z (Xcode Cloud build N of <sha>)"
 git push origin vX.Y.Z
 ```
+The tag goes on the commit that was built, the one `release` points at, not on a later `main`.
 
 ## 7. Post-launch
 
 - **Once the version is live**, merge the §2 site branch into `main`, then check the live
-  site against `main` rather than trusting a green Pages run.
+  site against `main` rather than trusting a green Pages run. If the run fails with "Found 0
+  artifact(s)", start it again with `gh workflow run pages.yml --ref main` (#156).
 - Watch Sentry for version-specific crashes for the first few days.
 - Consider a short "shipped X.Y.Z" update where the audience is (Indie Hackers, etc.).

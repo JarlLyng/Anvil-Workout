@@ -1,0 +1,10 @@
+# The seven days give a bad release time to be caught (#157). Dependabot can't read Swift packages
+# declared only in an Xcode project, so those are updated by hand, seven days after their release.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

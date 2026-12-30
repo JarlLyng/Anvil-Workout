@@ -22,6 +22,9 @@ Iron Workout/Config/Secrets.xcconfig
 .DS_Store
 **/.DS_Store
 
+# Text for the private hub waits here until it is fetched (#157). Never public.
+to-hub/
+
 # Screenshots (App Store assets — large binaries, not source code)
 /Screenshots/
 /app store screens/
