@@ -117,7 +117,7 @@ The tag goes on the commit that was built, the one `release` points at, not on a
 ## 7. Post-launch
 
 - **Once the version is live**, merge the §2 site branch into `main`, then check the live
-  site against `main` rather than trusting a green Pages run. If the run fails with "Found 0
-  artifact(s)", start it again with `gh workflow run pages.yml --ref main` (#156).
+  site against `main` rather than trusting a green Pages run. If the run fails, the site
+  keeps its old version: start it again with `gh workflow run pages.yml --ref main`.
 - Watch Sentry for version-specific crashes for the first few days.
 - Consider a short "shipped X.Y.Z" update where the audience is (Indie Hackers, etc.).

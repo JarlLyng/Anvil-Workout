@@ -11,23 +11,21 @@ on:
   # recover from a failed deployment was to change something under docs/.
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Two jobs, as in GitHub's own templates (#156). In one job, deploy-pages looked for the artifact
+  # about a second after the upload and sometimes found none ("Found 0 artifact(s)"). Only deploy
+  # can publish.
+  build:
+    permissions:
+      contents: read
+      pages: read # configure-pages reads the site's settings
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Full history: the sitemap step dates each page by its last commit.
           fetch-depth: 0
@@ -35,9 +33,23 @@ jobs:
       # sitemap has none, so a date is never hand-written or the build date.
       - name: Date the sitemap from git
         run: python3 Scripts/date_sitemap.py
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
+          # Without this, .well-known/apple-app-site-association is left out, and links to shared
+          # programs stop opening in the app.
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
